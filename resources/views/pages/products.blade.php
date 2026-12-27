@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Products | Moonshine Technology')
+@section('content')
+<section class="mx-auto max-w-7xl px-5 py-20"><p class="font-bold brand-orange">OUR PRODUCTS</p><h1 class="mt-3 text-4xl font-extrabold">Ready-to-deploy software platforms</h1><p class="mt-4 max-w-2xl text-stone-600">Our product portfolio includes digital public information systems, smart displays and custom software platforms. Product details will be manageable through the CMS in a later phase.</p><div class="mt-10 grid gap-5 md:grid-cols-3">@foreach (['Digital Nagarik Wadapatra','Digital Notice Board','SmartGhanti','Medicine Rate Display','Transport & Fleet Accounting','Custom Business Software'] as $product)<article class="rounded-2xl border border-orange-100 p-6"><h2 class="text-xl font-bold">{{ $product }}</h2><p class="mt-3 text-sm text-stone-600">Contact us for product features, demonstrations and implementation details.</p><a class="mt-5 inline-block font-bold brand-orange" href="{{ route('contact') }}">Request details →</a></article>@endforeach</div></section>
+@endsection
