@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Gallery')
+@section('content')
+<div class="flex flex-wrap items-center justify-between gap-4"><div><h1 class="text-3xl font-extrabold">Gallery</h1><p class="mt-1 text-stone-500">Upload and organize project photographs.</p></div><a href="{{ route('admin.gallery.create') }}" class="rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white">Upload image</a></div>
+<div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">@forelse($items as $item)<article class="overflow-hidden rounded-2xl border border-stone-200 bg-white"><img src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->alt_text ?: $item->title }}" class="h-52 w-full object-cover"><div class="p-5"><h2 class="font-bold">{{ $item->title }}</h2><p class="mt-1 text-xs text-stone-500">{{ $item->category }} · {{ $item->is_published?'Published':'Hidden' }}</p><div class="mt-4 flex gap-4"><a class="font-semibold text-orange-700" href="{{ route('admin.gallery.edit',$item) }}">Edit</a><form method="POST" action="{{ route('admin.gallery.destroy',$item) }}" onsubmit="return confirm('Delete this image?')">@csrf @method('DELETE')<button class="font-semibold text-red-600">Delete</button></form></div></div></article>@empty<p class="text-stone-500">No gallery images yet.</p>@endforelse</div><div class="mt-6">{{ $items->links() }}</div>
+@endsection
