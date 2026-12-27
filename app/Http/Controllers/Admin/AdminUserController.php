@@ -14,7 +14,7 @@ class AdminUserController extends Controller
 {
     private const PERMISSIONS = [
         'content.manage', 'gallery.manage', 'inquiries.manage',
-        'analytics.view', 'settings.manage', 'users.manage',
+        'analytics.view', 'settings.manage',
     ];
 
     public function index(): View
@@ -43,6 +43,14 @@ class AdminUserController extends Controller
 
     public function update(Request $request, AdminUser $user): RedirectResponse
     {
+        if ($user->id === (int) $request->session()->get('admin_user_id') && !$request->boolean('is_active')) {
+            return back()->withErrors(['is_active' => 'You cannot disable your own administrator account.']);
+        }
+
+        if ($user->role === 'super_admin' && $request->input('role') !== 'super_admin' && AdminUser::where('role', 'super_admin')->where('is_active', true)->count() <= 1) {
+            return back()->withErrors(['role' => 'At least one active super administrator must remain.']);
+        }
+
         $data = $this->validated($request, $user);
         if (!empty($data['password'])) {
             $data['password'] = Hash::make($data['password']);
