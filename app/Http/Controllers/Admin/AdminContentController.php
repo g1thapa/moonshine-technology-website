@@ -91,9 +91,11 @@ class AdminContentController extends Controller
 
     private function validated(Request $request, string $contentType, ?ContentItem $item = null): array
     {
+        $request->merge(['slug' => $request->input('slug') ?: Str::slug((string) $request->input('title'))]);
+
         return $request->validate([
             'title' => ['required', 'string', 'max:200'],
-            'slug' => ['nullable', 'string', 'max:220', Rule::unique('content_items', 'slug')->where('type', $contentType)->ignore($item?->id)],
+            'slug' => ['required', 'string', 'max:220', Rule::unique('content_items', 'slug')->where('type', $contentType)->ignore($item?->id)],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string', 'max:50000'],
             'category' => ['nullable', 'string', 'max:120'],
