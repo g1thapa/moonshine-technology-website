@@ -11,9 +11,11 @@ The cPanel account currently reports PHP 8.2, so the repository targets Laravel 
 - Public pages: Home, About, Products, Services, Clients, Gallery, Blog, Contact and Privacy Policy.
 - Public product and article detail pages with SEO title, description, canonical URL, robots and social image metadata.
 - Admin login with hashed passwords, session rotation, active-account checks and login rate limiting.
+- Administrator roles (super admin/editor) with per-module permissions and account management restricted to super admins.
 - Generic CMS content manager for pages, products, services, clients, projects, testimonials and blog posts.
 - Gallery manager with image type/size validation, alt text, categories, publish state and ordering.
 - Contact inquiry inbox with status tracking.
+- Website settings manager for contact details, social links and default SEO metadata.
 - Contact form stores inquiries in MySQL and attempts email notification to mail@moonshinetechnology.com.np.
 - First-party visitor reports: page views, session-level unique browser IDs, external referrer domains and UTM campaigns.
 - Dynamic XML sitemap and robots.txt.
@@ -93,7 +95,7 @@ Back up the current live website and database before migration. Test on a stagin
 - CMS management of website settings, social links, homepage sections, and admin users/roles/permissions.
 - Full multi-image gallery/category management and media library.
 - Rich text editor and public blog article content formatting.
-- Automated feature tests, PHP syntax checks and a full browser test pass.
+- Automated feature tests and a GitHub Actions PHP 8.2 test workflow (workflow has been committed; its first run has not yet been confirmed), PHP syntax checks and a full browser test pass.
 - Production SMTP verification, PHP 8.3+ hosting upgrade and Laravel 13 upgrade before launch.
 
 This code is under active development. Do not use it in production until the remaining tasks and tests are complete.
