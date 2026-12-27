@@ -10,8 +10,19 @@ class PageController extends Controller
 {
     public function home(): View
     {
+        $products = ContentItem::published()->where('type', 'product')->latest()->limit(4)->get();
+
+        if ($products->isEmpty()) {
+            $products = collect([
+                (object) ['title' => 'Digital Nagarik Wadapatra', 'category' => 'E-Governance', 'excerpt' => 'Multi-municipality cloud portal and Android TV/Kiosk app with service fee directories, Nepali audio-video guides, representative profiles, scrolling notices, offline caching and QR mobile viewing.'],
+                (object) ['title' => 'Hospital Medicine Rate & Stock Display', 'category' => 'Healthcare', 'excerpt' => 'Digital pharmacy display for medicine stock, MRP, hospital discounted rates, automated discount percentages and QR lookup on waiting screens.'],
+                (object) ['title' => 'Transport & Fleet Accounting ERP', 'category' => 'Transport & ERP', 'excerpt' => 'Trip-wise and truck-wise profit tracking, freight billing, diesel mileage logs, driver advances, party ledgers, cheque clearing and EMI reports.'],
+                (object) ['title' => 'Digital MRP & Thermal Label System', 'category' => 'Retail & Signage', 'excerpt' => 'Broadcast live product price lists to store displays and customer smartphones via QR codes, with thermal MRP barcode sticker printing.'],
+            ]);
+        }
+
         return view('pages.home', [
-            'products' => ContentItem::published()->where('type', 'product')->latest()->limit(4)->get(),
+            'products' => $products,
             'services' => ContentItem::published()->where('type', 'service')->latest()->limit(6)->get(),
         ]);
     }
