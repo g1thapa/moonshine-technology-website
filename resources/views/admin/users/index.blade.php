@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Administrator accounts')
+@section('content')
+<div class="flex flex-wrap items-center justify-between gap-4"><div><h1 class="text-3xl font-extrabold">Administrator accounts</h1><p class="mt-1 text-stone-500">Manage CMS users, roles and permissions.</p></div><a href="{{ route('admin.users.create') }}" class="rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white">Add administrator</a></div>
+<div class="mt-7 overflow-x-auto rounded-2xl border border-stone-200 bg-white"><table class="w-full text-left text-sm"><thead class="bg-stone-50 text-stone-500"><tr><th class="p-4">Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th class="p-4">Action</th></tr></thead><tbody>@forelse($users as $user)<tr class="border-t"><td class="p-4 font-semibold">{{ $user->name }}</td><td>{{ $user->email }}</td><td>{{ ucfirst(str_replace('_',' ',$user->role)) }}</td><td>{{ $user->is_active?'Active':'Disabled' }}</td><td>{{ $user->last_login_at?->format('Y-m-d H:i') ?: 'Never' }}</td><td class="p-4"><a href="{{ route('admin.users.edit',$user) }}" class="font-bold text-orange-700">Edit</a></td></tr>@empty<tr><td colspan="6" class="p-8 text-center text-stone-500">No administrator accounts.</td></tr>@endforelse</tbody></table></div><div class="mt-5">{{ $users->links() }}</div>
+@endsection
