@@ -8,9 +8,12 @@ use App\Http\Controllers\Admin\AdminContentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\AdminAuthenticate;
 use App\Http\Middleware\TrackPageView;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::middleware([TrackPageView::class])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
