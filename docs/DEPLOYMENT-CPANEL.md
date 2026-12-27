@@ -3,6 +3,7 @@
 This project must run as a Laravel/PHP application. GitHub stores source code; it is not the production web host.
 
 ## Before deployment
+- The current development branch targets Laravel 12 and runs on PHP 8.2. Laravel 12 receives security fixes until 24 February 2027. Before production launch, ask the host to enable PHP 8.3+ and upgrade to Laravel 13, which requires PHP 8.3+ and receives security fixes until 17 March 2028. See the [official Laravel release policy](https://laravel.com/php/docs/releases).
 - Confirm the hosting account supports the PHP version required by the selected Laravel release.
 - Confirm required PHP extensions (PDO MySQL, Mbstring, OpenSSL, XML, Ctype, JSON, Tokenizer, Fileinfo and cURL) are enabled.
 - Create a MySQL database and database user in cPanel.
