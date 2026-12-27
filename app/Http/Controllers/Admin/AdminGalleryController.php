@@ -58,6 +58,7 @@ class AdminGalleryController extends Controller
             $data['image_path'] = $request->file('image')->store('gallery', 'public');
         }
         unset($data['image']);
+        $data['sort_order'] = $data['sort_order'] ?? $galleryItem->sort_order ?? 0;
         $data['is_published'] = $request->boolean('is_published');
         $galleryItem->update($data);
         return redirect()->route('admin.gallery.index')->with('success', 'Gallery image updated.');
