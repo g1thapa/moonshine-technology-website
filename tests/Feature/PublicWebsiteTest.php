@@ -1,0 +1,34 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicWebsiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_homepage_loads(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Engineering Smart Software');
+    }
+
+    public function test_contact_form_saves_an_inquiry(): void
+    {
+        $response = $this->post('/contact', [
+            'name' => 'Test Visitor',
+            'phone' => '9800000000',
+            'company' => 'Test Organization',
+            'service' => 'Custom Web / Laravel Software',
+            'message' => 'Please contact me about a website project.',
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('contact_inquiries', [
+            'name' => 'Test Visitor',
+            'phone' => '9800000000',
+            'status' => 'new',
+        ]);
+    }
+}
