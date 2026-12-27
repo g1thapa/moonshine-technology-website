@@ -43,6 +43,11 @@
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <span class="font-medium">© {{ date('Y') }} {{ $siteSettings['company_name'] ?? 'Moonshine Technology' }}. {{ $siteSettings['footer_tagline'] ?? 'All Rights Reserved.' }}</span>
         <div class="flex flex-wrap gap-5 font-semibold text-stone-600"><a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About Us</a><a href="{{ route('products') }}">Our Products</a><a href="{{ route('services') }}">Services</a><a href="{{ route('clients') }}">Clients</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('privacy') }}">Privacy Policy</a></div>
+        <div class="flex gap-4 font-semibold text-orange-700">
+            @foreach(['facebook_url'=>'Facebook','instagram_url'=>'Instagram','linkedin_url'=>'LinkedIn','youtube_url'=>'YouTube'] as $key=>$label)
+            <a href="{{ $siteSettings[$key] ?? '#' }}" class="{{ empty($siteSettings[$key]) ? 'hidden' : '' }}" target="_blank" rel="noopener noreferrer">{{ $label }}</a>
+            @endforeach
+        </div>
     </div>
 </footer>
 <a href="https://wa.me/{{ preg_replace('/\\D+/', '', $siteSettings['whatsapp_number'] ?? '9779855029719') }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Moonshine Technology on WhatsApp" class="fixed bottom-6 right-6 z-50 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-white shadow-xl">WhatsApp</a>
