@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminAnalyticsController;\nuse App\Http\Controllers\Admin\AdminAuthController;\nuse App\Http\Controllers\Admin\AdminGalleryController;\nuse App\Http\Controllers\Admin\AdminInquiryController;
 use App\Http\Controllers\Admin\AdminContentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\ContactController;
