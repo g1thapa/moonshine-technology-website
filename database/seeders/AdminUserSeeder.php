@@ -23,6 +23,8 @@ class AdminUserSeeder extends Seeder
             [
                 'name' => env('ADMIN_NAME', 'Website Administrator'),
                 'password' => Hash::make($password),
+                'role' => 'super_admin',
+                'permissions' => ['*'],
                 'is_active' => true,
             ]
         );
