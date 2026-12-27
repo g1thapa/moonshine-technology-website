@@ -14,6 +14,7 @@ class TrackPageView
     {
         $response = $next($request);
         if (!$request->isMethod('GET') || $request->expectsJson()) return $response;
+        if ($request->cookie('analytics_consent') !== 'yes') return $response;
 
         $visitorId = $request->cookie('ms_visitor_id');
         if (!is_string($visitorId) || !Str::isUuid($visitorId)) {
