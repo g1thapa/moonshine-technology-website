@@ -1,0 +1,13 @@
+@extends('admin.layout')
+@section('title',$user->exists?'Edit administrator':'Add administrator')
+@section('content')
+<div class="mb-6"><a href="{{ route('admin.users.index') }}" class="text-sm font-semibold text-orange-700">← Back to administrators</a><h1 class="mt-3 text-3xl font-extrabold">{{ $user->exists?'Edit':'Add' }} administrator</h1></div>
+<form method="POST" action="{{ $user->exists?route('admin.users.update',$user):route('admin.users.store') }}" class="max-w-3xl space-y-6 rounded-2xl border border-stone-200 bg-white p-6">@csrf @if($user->exists) @method('PUT') @endif
+<div class="grid gap-5 sm:grid-cols-2"><label class="block text-sm font-semibold">Full name<input name="name" required maxlength="120" value="{{ old('name',$user->name) }}" class="mt-2 w-full rounded-xl border p-3"></label><label class="block text-sm font-semibold">Email<input name="email" type="email" required value="{{ old('email',$user->email) }}" class="mt-2 w-full rounded-xl border p-3"></label></div>
+<label class="block text-sm font-semibold">Password {{ $user->exists?'(leave blank to keep current)':'(minimum 12 characters)' }}<input name="password" type="password" {{ $user->exists?'':'required' }} minlength="12" autocomplete="new-password" class="mt-2 w-full rounded-xl border p-3"></label>
+<label class="block text-sm font-semibold">Role<select name="role" class="mt-2 w-full rounded-xl border p-3"><option value="editor" @selected(old('role',$user->role ?: 'editor')==='editor')>Editor</option><option value="super_admin" @selected(old('role',$user->role)==='super_admin')>Super administrator</option></select></label>
+<div><h2 class="font-bold">Permissions for editors</h2><p class="mt-1 text-xs text-stone-500">Super administrators automatically have full access.</p><div class="mt-4 grid gap-3 sm:grid-cols-2">@foreach($availablePermissions as $permission)<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="permissions[]" value="{{ $permission }}" @checked(in_array($permission,old('permissions',$user->permissions ?? []),true))>{{ ucfirst(str_replace(['.','_'],[' · ',' '],$permission)) }}</label>@endforeach</div></div>
+<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$user->is_active ?? true))> Account is active</label>
+@if($errors->any())<div class="rounded-xl bg-red-50 p-4 text-sm text-red-700">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
+<button class="rounded-xl bg-orange-600 px-6 py-3 font-bold text-white">Save administrator</button></form>
+@endsection
