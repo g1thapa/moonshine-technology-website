@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('title','Inquiries')
+@section('content')
+<h1 class="text-3xl font-extrabold">Contact inquiries</h1><p class="mt-1 text-stone-500">Review and track requests received through the website.</p>
+<form method="GET" class="mt-5 flex gap-3"><select name="status" class="rounded-xl border border-stone-300 bg-white p-3"><option value="">All statuses</option>@foreach(['new','in_progress','replied','closed'] as $status)<option value="{{ $status }}" @selected(request('status')===$status)>{{ ucfirst(str_replace('_',' ',$status)) }}</option>@endforeach</select><button class="rounded-xl bg-stone-800 px-5 py-3 text-sm font-bold text-white">Filter</button></form>
+<div class="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white"><table class="w-full text-left text-sm"><thead class="bg-stone-50 text-stone-500"><tr><th class="p-4">Name</th><th>Phone</th><th>Organization</th><th>Service</th><th>Status</th><th class="p-4">Received</th></tr></thead><tbody>@forelse($inquiries as $item)<tr class="border-t"><td class="p-4"><a href="{{ route('admin.inquiries.show',$item) }}" class="font-bold text-orange-700">{{ $item->name }}</a></td><td>{{ $item->phone }}</td><td>{{ $item->company }}</td><td>{{ $item->service }}</td><td>{{ ucfirst(str_replace('_',' ',$item->status)) }}</td><td class="p-4">{{ $item->created_at->format('Y-m-d H:i') }}</td></tr>@empty<tr><td colspan="6" class="p-8 text-center text-stone-500">No inquiries found.</td></tr>@endforelse</tbody></table></div><div class="mt-5">{{ $inquiries->links() }}</div>
+@endsection
