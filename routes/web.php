@@ -5,7 +5,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Middleware\TrackPageView;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['web', TrackPageView::class])->group(function () {
+Route::middleware([TrackPageView::class])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/products', [PageController::class, 'products'])->name('products');
