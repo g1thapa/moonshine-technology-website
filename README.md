@@ -98,4 +98,4 @@ Back up the current live website and database before migration. Test on a stagin
 - Production MySQL and SMTP verification on the actual cPanel host.
 - PHP 8.3+ hosting upgrade and Laravel 13 upgrade before production launch.
 
-CI currently passes on PHP 8.2: Composer validation, PHP syntax checks, Blade compilation/lint and 5 feature tests (16 assertions). This is a development scaffold, not yet production-ready; complete the remaining tasks and staging checks before switching the live domain.
+CI currently passes on PHP 8.2: Composer validation, PHP syntax checks, Blade compilation/lint and 6 feature tests (27 assertions), including all public pages and sitemap. This is a development scaffold, not yet production-ready; complete the remaining tasks and staging checks before switching the live domain.
