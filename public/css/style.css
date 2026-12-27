@@ -1,0 +1,27 @@
+/* Moonshine Technology - White, Cream & Orange Theme Stylesheet */
+:root {
+    --bg-white: #ffffff;
+    --bg-cream: #fdf8f2;
+    --bg-cream-deep: #f7ede2;
+    --accent-orange: #f97316;
+    --accent-orange-dark: #ea580c;
+}
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-white);
+    color: #1c1917;
+    overflow-x: hidden;
+}
+@keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+@keyframes pulseGlow { 0%, 100% { box-shadow: 0 10px 30px -5px rgba(249, 115, 22, 0.35); } 50% { box-shadow: 0 15px 40px -2px rgba(249, 115, 22, 0.55); } }
+.animate-float { animation: floatSlow 5s ease-in-out infinite; }
+.btn-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); animation: pulseGlow 3s infinite; transition: transform 0.25s ease, filter 0.25s ease; }
+.btn-orange:hover { transform: translateY(-2px); filter: brightness(1.05); }
+@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+.marquee-wrapper { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marqueeScroll 28s linear infinite; }
+.marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+.reveal { opacity: 0; transform: translateY(28px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.card-hover:hover { transform: translateY(-5px); box-shadow: 0 18px 35px -18px rgba(124, 45, 18, 0.28); border-color: rgba(249, 115, 22, 0.55); }
