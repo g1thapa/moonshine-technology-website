@@ -4,12 +4,14 @@ use App\Http\Controllers\Admin\AdminAnalyticsController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminGalleryController;
 use App\Http\Controllers\Admin\AdminInquiryController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminContentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\AdminAuthenticate;
+use App\Http\Middleware\AdminPermission;
 use App\Http\Middleware\TrackPageView;
 use Illuminate\Support\Facades\Route;
 
@@ -43,21 +45,36 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware([AdminAuthenticate::class])->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
-        Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics');
-        Route::get('/inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
-        Route::get('/inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
-        Route::patch('/inquiries/{inquiry}/status', [AdminInquiryController::class, 'updateStatus'])->name('inquiries.status');
-        Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');
-        Route::get('/gallery/create', [AdminGalleryController::class, 'create'])->name('gallery.create');
-        Route::post('/gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');
-        Route::get('/gallery/{galleryItem}/edit', [AdminGalleryController::class, 'edit'])->name('gallery.edit');
-        Route::put('/gallery/{galleryItem}', [AdminGalleryController::class, 'update'])->name('gallery.update');
-        Route::delete('/gallery/{galleryItem}', [AdminGalleryController::class, 'destroy'])->name('gallery.destroy');
-        Route::get('/content/{type}', [AdminContentController::class, 'index'])->name('content.index');
-        Route::get('/content/{type}/create', [AdminContentController::class, 'create'])->name('content.create');
-        Route::post('/content/{type}', [AdminContentController::class, 'store'])->name('content.store');
-        Route::get('/content/{type}/{item}/edit', [AdminContentController::class, 'edit'])->name('content.edit');
-        Route::put('/content/{type}/{item}', [AdminContentController::class, 'update'])->name('content.update');
-        Route::delete('/content/{type}/{item}', [AdminContentController::class, 'destroy'])->name('content.destroy');
+        Route::middleware([AdminPermission::class . ':analytics.view'])->group(function () {
+            Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics');
+        });
+        Route::middleware([AdminPermission::class . ':inquiries.manage'])->group(function () {
+            Route::get('/inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
+            Route::get('/inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
+            Route::patch('/inquiries/{inquiry}/status', [AdminInquiryController::class, 'updateStatus'])->name('inquiries.status');
+        });
+        Route::middleware([AdminPermission::class . ':gallery.manage'])->group(function () {
+            Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');
+            Route::get('/gallery/create', [AdminGalleryController::class, 'create'])->name('gallery.create');
+            Route::post('/gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');
+            Route::get('/gallery/{galleryItem}/edit', [AdminGalleryController::class, 'edit'])->name('gallery.edit');
+            Route::put('/gallery/{galleryItem}', [AdminGalleryController::class, 'update'])->name('gallery.update');
+            Route::delete('/gallery/{galleryItem}', [AdminGalleryController::class, 'destroy'])->name('gallery.destroy');
+        });
+        Route::middleware([AdminPermission::class . ':content.manage'])->group(function () {
+            Route::get('/content/{type}', [AdminContentController::class, 'index'])->name('content.index');
+            Route::get('/content/{type}/create', [AdminContentController::class, 'create'])->name('content.create');
+            Route::post('/content/{type}', [AdminContentController::class, 'store'])->name('content.store');
+            Route::get('/content/{type}/{item}/edit', [AdminContentController::class, 'edit'])->name('content.edit');
+            Route::put('/content/{type}/{item}', [AdminContentController::class, 'update'])->name('content.update');
+            Route::delete('/content/{type}/{item}', [AdminContentController::class, 'destroy'])->name('content.destroy');
+        });
+        Route::middleware([AdminPermission::class . ':users.manage'])->group(function () {
+            Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+            Route::get('/users/create', [AdminUserController::class, 'create'])->name('users.create');
+            Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+            Route::get('/users/{user}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
+            Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
+        });
     });
 });
