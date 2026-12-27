@@ -23,6 +23,7 @@ Route::post('/analytics-consent', [AnalyticsConsentController::class, 'store'])-
 Route::middleware([TrackPageView::class])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/about', [PageController::class, 'about'])->name('about');
+    Route::get('/p/{slug}', [PageController::class, 'page'])->name('pages.show');
     Route::get('/products', [PageController::class, 'products'])->name('products');
     Route::get('/products/{slug}', [PageController::class, 'product'])->name('products.show');
     Route::get('/services', [PageController::class, 'services'])->name('services');
