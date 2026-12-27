@@ -21,7 +21,7 @@ class ContactController extends Controller
 
         $inquiry = ContactInquiry::create($data + ['status' => 'new']);
 
-        $recipient = config('mail.contact_recipient', 'mail@moonshinetechnology.com.np');
+        $recipient = config('contact.contact_recipient', 'mail@moonshinetechnology.com.np');
 
         try {
             Mail::raw(
