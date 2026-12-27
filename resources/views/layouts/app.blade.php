@@ -46,6 +46,17 @@
     </div>
 </footer>
 <a href="https://wa.me/{{ preg_replace('/\\D+/', '', $siteSettings['whatsapp_number'] ?? '9779855029719') }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Moonshine Technology on WhatsApp" class="fixed bottom-6 right-6 z-50 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-white shadow-xl">WhatsApp</a>
+@if(!in_array(request()->cookie('analytics_consent'), ['yes', 'no'], true))
+<div class="fixed bottom-5 left-5 z-40 max-w-md rounded-2xl border border-orange-200 bg-white p-5 shadow-2xl">
+    <p class="font-bold text-stone-900">Help us improve this website</p>
+    <p class="mt-2 text-xs leading-5 text-stone-600">Allow privacy-conscious analytics to measure page visits and referral campaigns. We do not store raw IP addresses. You can decline and still use the website.</p>
+    <form method="POST" action="{{ route('analytics.consent') }}" class="mt-4 flex gap-3">
+        @csrf
+        <button name="consent" value="yes" class="rounded-lg bg-orange-600 px-4 py-2 text-xs font-bold text-white">Allow analytics</button>
+        <button name="consent" value="no" class="rounded-lg border border-stone-300 px-4 py-2 text-xs font-bold text-stone-700">Decline</button>
+    </form>
+</div>
+@endif
 <script src="{{ asset('js/main.js') }}" defer></script>
 @stack('scripts')
 </body></html>
