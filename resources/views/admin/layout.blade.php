@@ -19,6 +19,7 @@ $can = fn ($permission) => $currentAdmin && ($currentAdmin->role === 'super_admi
 <a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.content.index',$key) }}">{{ $label }}</a>
 @endforeach
 @endif
+@if($can('settings.manage'))<p class="px-3 pt-4 text-xs font-bold uppercase tracking-widest text-stone-400">Website</p><a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.settings') }}">Website settings</a>@endif
 @if($can('users.manage'))<p class="px-3 pt-4 text-xs font-bold uppercase tracking-widest text-stone-400">Administration</p><a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.users.index') }}">Admin users & permissions</a>@endif
 <a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('home') }}" target="_blank">View website ↗</a>
 </nav>
