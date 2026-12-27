@@ -6,6 +6,9 @@
 <a href="{{ route('admin.dashboard') }}" class="text-xl font-extrabold">MOONSHINE <span class="text-orange-400">CMS</span></a>
 <nav class="mt-8 space-y-2 text-sm">
 <a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.dashboard') }}">Dashboard</a>
+<a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.inquiries.index') }}">Contact inquiries</a>
+<a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.gallery.index') }}">Gallery manager</a>
+<a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.analytics') }}">Website analytics</a>
 @foreach (['pages'=>'Pages','products'=>'Products','services'=>'Services','clients'=>'Clients','projects'=>'Projects','testimonials'=>'Testimonials','posts'=>'Blog / News'] as $key=>$label)
 <a class="block rounded-lg px-3 py-2 hover:bg-stone-700" href="{{ route('admin.content.index',$key) }}">{{ $label }}</a>
 @endforeach
