@@ -1,6 +1,9 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminAnalyticsController;\nuse App\Http\Controllers\Admin\AdminAuthController;\nuse App\Http\Controllers\Admin\AdminGalleryController;\nuse App\Http\Controllers\Admin\AdminInquiryController;
+use App\Http\Controllers\Admin\AdminAnalyticsController;
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminGalleryController;
+use App\Http\Controllers\Admin\AdminInquiryController;
 use App\Http\Controllers\Admin\AdminContentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\ContactController;
@@ -36,7 +39,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
     Route::middleware([AdminAuthenticate::class])->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
-        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');\n        Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics');\n        Route::get('/inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');\n        Route::get('/inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');\n        Route::patch('/inquiries/{inquiry}/status', [AdminInquiryController::class, 'updateStatus'])->name('inquiries.status');\n        Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');\n        Route::get('/gallery/create', [AdminGalleryController::class, 'create'])->name('gallery.create');\n        Route::post('/gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');\n        Route::get('/gallery/{galleryItem}/edit', [AdminGalleryController::class, 'edit'])->name('gallery.edit');\n        Route::put('/gallery/{galleryItem}', [AdminGalleryController::class, 'update'])->name('gallery.update');\n        Route::delete('/gallery/{galleryItem}', [AdminGalleryController::class, 'destroy'])->name('gallery.destroy');
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('analytics');
+        Route::get('/inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
+        Route::get('/inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
+        Route::patch('/inquiries/{inquiry}/status', [AdminInquiryController::class, 'updateStatus'])->name('inquiries.status');
+        Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');
+        Route::get('/gallery/create', [AdminGalleryController::class, 'create'])->name('gallery.create');
+        Route::post('/gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');
+        Route::get('/gallery/{galleryItem}/edit', [AdminGalleryController::class, 'edit'])->name('gallery.edit');
+        Route::put('/gallery/{galleryItem}', [AdminGalleryController::class, 'update'])->name('gallery.update');
+        Route::delete('/gallery/{galleryItem}', [AdminGalleryController::class, 'destroy'])->name('gallery.destroy');
         Route::get('/content/{type}', [AdminContentController::class, 'index'])->name('content.index');
         Route::get('/content/{type}/create', [AdminContentController::class, 'create'])->name('content.create');
         Route::post('/content/{type}', [AdminContentController::class, 'store'])->name('content.store');
