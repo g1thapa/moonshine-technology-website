@@ -8,7 +8,7 @@ class ContentItem extends Model
 {
     protected $fillable = [
         'type', 'title', 'slug', 'excerpt', 'body', 'category',
-        'featured_image', 'data', 'status', 'published_at',
+        'featured_image', 'demo_url', 'features', 'data', 'status', 'published_at',
         'seo_title', 'seo_description', 'canonical_url', 'robots_index',
     ];
 
@@ -16,6 +16,7 @@ class ContentItem extends Model
     {
         return [
             'data' => 'array',
+            'features' => 'array',
             'published_at' => 'datetime',
             'robots_index' => 'boolean',
         ];
