@@ -32,6 +32,7 @@ class AdminGalleryController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:100000'],
         ]);
         $data['image_path'] = $request->file('image')->store('gallery', 'public');
+        $data['sort_order'] = $data['sort_order'] ?? 0;
         unset($data['image']);
         $data['is_published'] = $request->boolean('is_published');
         GalleryItem::create($data);
