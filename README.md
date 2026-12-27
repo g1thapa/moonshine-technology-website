@@ -59,3 +59,17 @@ GitHub stores the source code; it does not run Laravel or MySQL. Deploy the Lara
 
 ## Development status
 Initial repository setup. Modules will be implemented and tested in stages. Do not use this starter in production until authentication, SMTP, uploads, authorization and deployment settings have been configured and tested.
+
+## Current implementation status
+
+The repository currently contains the initial Laravel application layer (routes, Blade page templates, page controller, contact inquiry model/controller, database migration, contact configuration and first-party analytics middleware). It is a starter layer, not yet a complete Laravel installation.
+
+**Not implemented yet:** admin authentication/dashboard, CRUD screens for products/gallery/blog/services/clients, dynamic CMS database-backed content, media manager, analytics reporting dashboard, full dynamic SEO editor, XML sitemap generator, automated tests and production deployment validation.
+
+The existing website's original CSS/JavaScript/images have not yet been migrated into the new Blade layout. The current Blade pages are an initial layout/content scaffold; visual parity with the live site is a remaining task.
+
+The analytics middleware records page path, timestamp, hashed visitor identifier, external referrer domain and UTM source/medium/campaign. It does not intentionally store raw IP addresses or full referrer URLs. A first-party `ms_visitor_id` cookie is used to estimate unique visitors; describe this cookie accurately in the final privacy notice and review any consent requirements before launch.
+
+## SMTP configuration
+
+Set `CONTACT_RECIPIENT` and the `MAIL_*` settings from `.env.example` in the local/server `.env` file. The actual SMTP host, port, encryption and password must come from the mailbox or hosting provider. Do not commit secrets.
