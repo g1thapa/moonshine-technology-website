@@ -13,10 +13,12 @@ Route::middleware([TrackPageView::class])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/products', [PageController::class, 'products'])->name('products');
+    Route::get('/products/{slug}', [PageController::class, 'product'])->name('products.show');
     Route::get('/services', [PageController::class, 'services'])->name('services');
     Route::get('/clients', [PageController::class, 'clients'])->name('clients');
     Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
     Route::get('/blog', [PageController::class, 'blog'])->name('blog');
+    Route::get('/blog/{slug}', [PageController::class, 'post'])->name('blog.show');
     Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
     Route::get('/contact', [PageController::class, 'contact'])->name('contact');
     Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
