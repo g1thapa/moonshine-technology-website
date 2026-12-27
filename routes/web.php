@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminGalleryController;
 use App\Http\Controllers\Admin\AdminInquiryController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminContentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\ContactController;
@@ -68,6 +69,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/content/{type}/{item}/edit', [AdminContentController::class, 'edit'])->name('content.edit');
             Route::put('/content/{type}/{item}', [AdminContentController::class, 'update'])->name('content.update');
             Route::delete('/content/{type}/{item}', [AdminContentController::class, 'destroy'])->name('content.destroy');
+        });
+        Route::middleware([AdminPermission::class . ':settings.manage'])->group(function () {
+            Route::get('/settings', [AdminSettingsController::class, 'index'])->name('settings');
+            Route::put('/settings', [AdminSettingsController::class, 'update'])->name('settings.update');
         });
         Route::middleware([AdminPermission::class . ':users.manage'])->group(function () {
             Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
