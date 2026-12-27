@@ -5,12 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PageView;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class AdminAnalyticsController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $start = now()->subDays(29)->startOfDay();
+        $days = (int) $request->query('range', 30);
+        if (!in_array($days, [7, 30, 90], true)) {
+            $days = 30;
+        }
+        $start = now()->subDays($days - 1)->startOfDay();
 
         $summary = [
             'views' => PageView::where('viewed_at', '>=', $start)->count(),
@@ -33,6 +38,6 @@ class AdminAnalyticsController extends Controller
         $daily = PageView::selectRaw('DATE(viewed_at) as visit_date, COUNT(*) as views, COUNT(DISTINCT visitor_hash) as visitors')
             ->where('viewed_at', '>=', $start)->groupBy('visit_date')->orderBy('visit_date')->get();
 
-        return view('admin.analytics.index', compact('summary', 'topPages', 'topReferrers', 'campaigns', 'daily'));
+        return view('admin.analytics.index', compact('summary', 'topPages', 'topReferrers', 'campaigns', 'daily', 'days'));
     }
 }
