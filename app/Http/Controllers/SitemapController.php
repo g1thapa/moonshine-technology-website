@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContentItem;
-use Illuminate\Contracts\View\View;
+use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(): Response
     {
         $products = ContentItem::published()->where('type', 'product')->get();
         $posts = ContentItem::published()->where('type', 'post')->get();
