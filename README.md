@@ -1,32 +1,42 @@
-# Moonshine Technology Website
+# Moonshine Technology Website & CMS
 
-A beginner-friendly Laravel + MySQL CMS for https://moonshinetechnology.com.np.
+Laravel + MySQL website and content management system for https://moonshinetechnology.com.np.
 
-## Planned modules
+## Technology decision
+
+The cPanel account currently reports PHP 8.2, so the repository targets Laravel 12 (`php ^8.2`). Laravel 13 requires PHP 8.3 or newer. Laravel 12's security-fix period ends on 24 February 2027, so the recommended production plan is to ask the hosting provider to enable PHP 8.3+ and upgrade the project to Laravel 13 before production launch. References: [Laravel deployment requirements](https://laravel.com/php/docs/12.x/deployment) and [Laravel release support policy](https://laravel.com/php/docs/releases).
+
+## Current modules
+
 - Public pages: Home, About, Products, Services, Clients, Gallery, Blog, Contact and Privacy Policy.
-- Admin CMS: manage products, gallery images, blog posts, services, clients, website settings and contact inquiries.
-- Dynamic SEO: page titles, meta descriptions, canonical URLs, Open Graph tags, robots directives, sitemap.xml and JSON-LD.
-- Privacy-conscious analytics: page views, unique visitor estimates, referrer domain and UTM campaign attribution.
-- Contact form: stores inquiries in MySQL and emails mail@moonshinetechnology.com.np.
+- Public product and article detail pages with SEO title, description, canonical URL, robots and social image metadata.
+- Admin login with hashed passwords, session rotation, active-account checks and login rate limiting.
+- Generic CMS content manager for pages, products, services, clients, projects, testimonials and blog posts.
+- Gallery manager with image type/size validation, alt text, categories, publish state and ordering.
+- Contact inquiry inbox with status tracking.
+- Contact form stores inquiries in MySQL and attempts email notification to mail@moonshinetechnology.com.np.
+- First-party visitor reports: page views, session-level unique browser IDs, external referrer domains and UTM campaigns.
+- Dynamic XML sitemap and robots.txt.
+- cPanel Apache rewrite configuration and production deployment checklist.
 
 ## Requirements
-- PHP 8.3 or newer
-- Composer 2
-- MySQL 8 / MariaDB compatible with Laravel
-- Node.js and npm (only if compiling frontend assets)
 
-## Beginner setup
+- PHP 8.2 for the current Laravel 12 development target (PHP 8.3+ recommended before production upgrade).
+- Composer 2.
+- MySQL 8 / compatible MariaDB.
+- Required PHP extensions: Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer and XML.
 
-1. Install PHP, Composer, MySQL and Git.
-2. Create the Laravel application:
+## Local installation
+
+1. Install PHP 8.2+, Composer 2, MySQL and Git.
+2. Clone this repository:
 
    ```bash
-   composer create-project laravel/laravel moonshine-technology-website
+   git clone https://github.com/g1thapa/moonshine-technology-website.git
    cd moonshine-technology-website
    ```
 
-3. Copy the project files from this repository into the Laravel application, keeping the same folder structure.
-4. Install dependencies and create your environment file:
+3. Install PHP dependencies and prepare environment:
 
    ```bash
    composer install
@@ -34,42 +44,56 @@ A beginner-friendly Laravel + MySQL CMS for https://moonshinetechnology.com.np.
    php artisan key:generate
    ```
 
-5. Create a MySQL database, then update DB_DATABASE, DB_USERNAME and DB_PASSWORD in `.env`.
-6. Configure SMTP in `.env`. Never commit real mail passwords or production secrets.
-7. Run migrations and start the local server:
+4. Create a MySQL database and update `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` in `.env`.
+5. Configure SMTP using the actual mailbox provider values. Never paste mail passwords into source code or commit them to GitHub.
+6. Set the first admin credentials in `.env`. Use a unique password of at least 12 characters:
+
+   ```dotenv
+   ADMIN_NAME="Website Administrator"
+   ADMIN_EMAIL=your-admin-email@example.com
+   ADMIN_PASSWORD="use-a-long-unique-password"
+   ```
+
+7. Run database migrations and create the first administrator:
 
    ```bash
    php artisan migrate
+   php artisan db:seed --class=AdminUserSeeder
+   php artisan storage:link
+   ```
+
+8. Start the development server:
+
+   ```bash
    php artisan serve
    ```
 
-8. Open http://127.0.0.1:8000.
+9. Open `http://127.0.0.1:8000`. Admin login: `http://127.0.0.1:8000/admin/login`.
 
-## Important security notes
-- Keep `.env` private. It is excluded from Git.
-- Use HTTPS in production.
-- Create a separate admin account; do not publish registration.
-- Restrict uploaded file types and sizes.
-- Back up the database and uploaded files regularly.
-- Visitor analytics should not store raw IP addresses. This project uses a short-lived, hashed visitor identifier and records referrer/UTM information for aggregate reporting.
-- Review and adapt the Privacy Policy to the actual analytics, email and hosting services before publishing.
+After the first administrator has been created, remove the plaintext `ADMIN_PASSWORD` value from the local `.env` file and keep the hashed password in the database.
+
+## Image uploads
+
+Uploaded product, article and gallery images are stored on Laravel's public disk. Run `php artisan storage:link` and ensure `storage/app/public` is writable. The original website's image assets still need to be copied into the new `public/assets` folder before replacing the live site.
+
+## Privacy-conscious analytics
+
+Analytics records the page path, timestamp, a keyed hash of a first-party session visitor ID, external referrer hostname and UTM source/medium/campaign. It does not intentionally store raw IP addresses or full referrer URLs. Unique visitors are estimates of browser sessions, not identified people. The Privacy Policy must be reviewed against the final cookie behavior, hosting provider, email service and applicable requirements before publication.
 
 ## Deployment
-GitHub stores the source code; it does not run Laravel or MySQL. Deploy the Laravel application to PHP/MySQL hosting (for example, cPanel) and point the domain document root to Laravel's `public/` directory.
 
-## Development status
-Initial repository setup. Modules will be implemented and tested in stages. Do not use this starter in production until authentication, SMTP, uploads, authorization and deployment settings have been configured and tested.
+GitHub stores source code; it does not run Laravel or MySQL. Deploy to PHP/MySQL hosting (such as cPanel). Keep application files outside the public web root where possible and point the domain document root to the Laravel `public/` directory. See [docs/DEPLOYMENT-CPANEL.md](docs/DEPLOYMENT-CPANEL.md).
 
-## Current implementation status
+Back up the current live website and database before migration. Test on a staging subdomain first. Preserve existing URLs with redirects and verify the sitemap, contact delivery, media uploads, admin permissions and analytics before switching the production domain.
 
-The repository currently contains the initial Laravel application layer (routes, Blade page templates, page controller, contact inquiry model/controller, database migration, contact configuration and first-party analytics middleware). It is a starter layer, not yet a complete Laravel installation.
+## Remaining work
 
-**Not implemented yet:** admin authentication/dashboard, CRUD screens for products/gallery/blog/services/clients, dynamic CMS database-backed content, media manager, analytics reporting dashboard, full dynamic SEO editor, XML sitemap generator, automated tests and production deployment validation.
+- Migrate all original HTML sections, CSS, JavaScript and images to the Blade layout (the current views preserve the core content and theme but are not yet a pixel-perfect migration).
+- Product feature lists and demo URLs in CMS forms.
+- CMS management of website settings, social links, homepage sections, and admin users/roles/permissions.
+- Full multi-image gallery/category management and media library.
+- Rich text editor and public blog article content formatting.
+- Automated feature tests, PHP syntax checks and a full browser test pass.
+- Production SMTP verification, PHP 8.3+ hosting upgrade and Laravel 13 upgrade before launch.
 
-The existing website's original CSS/JavaScript/images have not yet been migrated into the new Blade layout. The current Blade pages are an initial layout/content scaffold; visual parity with the live site is a remaining task.
-
-The analytics middleware records page path, timestamp, hashed visitor identifier, external referrer domain and UTM source/medium/campaign. It does not intentionally store raw IP addresses or full referrer URLs. A first-party `ms_visitor_id` cookie is used to estimate unique visitors; describe this cookie accurately in the final privacy notice and review any consent requirements before launch.
-
-## SMTP configuration
-
-Set `CONTACT_RECIPIENT` and the `MAIL_*` settings from `.env.example` in the local/server `.env` file. The actual SMTP host, port, encryption and password must come from the mailbox or hosting provider. Do not commit secrets.
+This code is under active development. Do not use it in production until the remaining tasks and tests are complete.
