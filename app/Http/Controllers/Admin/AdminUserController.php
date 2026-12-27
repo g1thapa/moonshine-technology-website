@@ -47,7 +47,7 @@ class AdminUserController extends Controller
             return back()->withErrors(['is_active' => 'You cannot disable your own administrator account.']);
         }
 
-        if ($user->role === 'super_admin' && $request->input('role') !== 'super_admin' && AdminUser::where('role', 'super_admin')->where('is_active', true)->count() <= 1) {
+        if ($user->role === 'super_admin' && $user->is_active && ((!$request->boolean('is_active')) || $request->input('role') !== 'super_admin') && AdminUser::where('role', 'super_admin')->where('is_active', true)->count() <= 1) {
             return back()->withErrors(['role' => 'At least one active super administrator must remain.']);
         }
 
