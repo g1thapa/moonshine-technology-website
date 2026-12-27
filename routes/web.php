@@ -1,7 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminContentController;
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Middleware\AdminAuthenticate;
 use App\Http\Middleware\TrackPageView;
 use Illuminate\Support\Facades\Route;
 
@@ -15,16 +19,27 @@ Route::middleware([TrackPageView::class])->group(function () {
     Route::get('/blog', [PageController::class, 'blog'])->name('blog');
     Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
     Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+    Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
-    Route::post('/contact', [ContactController::class, 'store'])
-        ->middleware('throttle:5,1')
-        ->name('contact.store');
-
-    // Preserve legacy URLs with permanent redirects.
     Route::redirect('/index.html', '/', 301);
     Route::redirect('/about.html', '/about', 301);
     Route::redirect('/products.html', '/products', 301);
     Route::redirect('/services.html', '/services', 301);
     Route::redirect('/clients.html', '/clients', 301);
     Route::redirect('/contact.html', '/contact', 301);
+});
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
+    Route::middleware([AdminAuthenticate::class])->group(function () {
+        Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/content/{type}', [AdminContentController::class, 'index'])->name('content.index');
+        Route::get('/content/{type}/create', [AdminContentController::class, 'create'])->name('content.create');
+        Route::post('/content/{type}', [AdminContentController::class, 'store'])->name('content.store');
+        Route::get('/content/{type}/{item}/edit', [AdminContentController::class, 'edit'])->name('content.edit');
+        Route::put('/content/{type}/{item}', [AdminContentController::class, 'update'])->name('content.update');
+        Route::delete('/content/{type}/{item}', [AdminContentController::class, 'destroy'])->name('content.destroy');
+    });
 });
