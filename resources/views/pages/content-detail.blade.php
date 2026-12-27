@@ -3,7 +3,7 @@
 @section('description', $item->seo_description ?: ($item->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($item->body ?? ''), 155)))
 @section('canonical', $item->canonical_url ?: url()->current())
 @section('robots', $item->robots_index ? 'index, follow' : 'noindex, nofollow')
-@section('og_image', $item->featured_image ? asset('storage/'.$item->featured_image) : asset('assets/og-nagarik-wadapatra.jpg'))
+@section('og_image', $item->featured_image ? asset('storage/'.$item->featured_image) : ($siteSettings['default_og_image'] ?? 'https://moonshinetechnology.com.np/assets/og-nagarik-wadapatra.jpg'))
 @section('content')
 <article class="mx-auto max-w-4xl px-6 py-16">
 <p class="text-xs font-extrabold uppercase tracking-widest text-orange-600">{{ $kind }} @if($item->category) · {{ $item->category }} @endif</p>
