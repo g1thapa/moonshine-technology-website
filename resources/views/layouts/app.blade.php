@@ -10,12 +10,12 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Moonshine Technology">
     <meta property="og:title" content="@yield('title', $siteSettings['default_seo_title'] ?? 'Moonshine Technology')">
-    <meta property="og:description" content="@yield('description', 'Practical software and digital solutions.')">
+    <meta property="og:description" content="@yield('description', $siteSettings['default_seo_description'] ?? 'Practical software and digital solutions.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="@yield('og_image', asset('assets/og-nagarik-wadapatra.jpg'))">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'Moonshine Technology')">
-    <meta name="twitter:description" content="@yield('description', 'Practical software and digital solutions.')">
+    <meta name="twitter:title" content="@yield('title', $siteSettings['default_seo_title'] ?? 'Moonshine Technology')">
+    <meta name="twitter:description" content="@yield('description', $siteSettings['default_seo_description'] ?? 'Practical software and digital solutions.')">
     <meta name="twitter:image" content="@yield('og_image', asset('assets/og-nagarik-wadapatra.jpg'))">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
