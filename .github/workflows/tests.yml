@@ -30,6 +30,8 @@ jobs:
         run: find app bootstrap config database routes tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Compile Blade views
         run: php artisan view:cache
+      - name: Inspect compiled view error
+        run: sed -n '1,100p' storage/framework/views/ab14ad90e811c8334bd9a5d7fddcb409.php || true
       - name: Lint compiled Blade templates
         run: find storage/framework/views -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Run feature tests
