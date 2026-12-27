@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminContentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\AnalyticsConsentController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
@@ -17,6 +18,7 @@ use App\Http\Middleware\TrackPageView;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::post('/analytics-consent', [AnalyticsConsentController::class, 'store'])->name('analytics.consent');
 
 Route::middleware([TrackPageView::class])->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
