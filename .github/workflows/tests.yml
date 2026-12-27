@@ -28,5 +28,7 @@ jobs:
           php artisan key:generate
       - name: Check PHP syntax
         run: find app bootstrap config database routes tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Compile Blade views
+        run: php artisan view:cache
       - name: Run feature tests
         run: php artisan test
