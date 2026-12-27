@@ -1,5 +1,6 @@
 @extends('layouts.app')
-@section('title', 'News and Insights | Moonshine Technology')
+@section('title', 'News & Insights | Moonshine Technology')
 @section('content')
-<section class="mx-auto max-w-7xl px-5 py-20"><p class="font-bold brand-orange">NEWS & INSIGHTS</p><h1 class="mt-3 text-4xl font-extrabold">Updates from Moonshine Technology</h1><p class="mt-5 text-stone-600">Articles and company updates will be published here after the blog CMS module is implemented.</p></section>
+<section class="bg-[#fdf8f2]"><div class="mx-auto max-w-7xl px-6 py-16"><p class="text-sm font-bold uppercase tracking-widest text-orange-600">News & Insights</p><h1 class="mt-3 text-4xl font-extrabold">Updates from Moonshine Technology</h1></div></section>
+<section class="mx-auto max-w-7xl px-6 py-14">@if($posts->isEmpty())<p class="text-stone-600">No articles have been published yet. Please check back soon.</p>@else<div class="grid gap-6 md:grid-cols-3">@foreach($posts as $post)<article class="overflow-hidden rounded-2xl border border-orange-100 bg-white">@if($post->featured_image)<img src="{{ asset('storage/'.$post->featured_image) }}" alt="{{ $post->title }}" class="h-48 w-full object-cover">@endif<div class="p-6"><p class="text-xs font-bold uppercase text-orange-600">{{ $post->category }}</p><h2 class="mt-2 text-xl font-extrabold">{{ $post->title }}</h2><p class="mt-3 text-sm leading-6 text-stone-600">{{ $post->excerpt }}</p><p class="mt-4 text-xs text-stone-500">{{ $post->published_at?->format('M d, Y') }}</p></div></article>@endforeach</div><div class="mt-8">{{ $posts->links() }}</div>@endif</section>
 @endsection
