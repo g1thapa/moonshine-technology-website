@@ -39,6 +39,12 @@ class PageController extends Controller
         return view('pages.products', compact('products'));
     }
 
+    public function page(string $slug): View
+    {
+        $item = ContentItem::published()->where('type', 'page')->where('slug', $slug)->firstOrFail();
+        return view('pages.content-detail', ['item' => $item, 'kind' => 'Page']);
+    }
+
     public function product(string $slug): View
     {
         $item = ContentItem::published()->where('type', 'product')->where('slug', $slug)->firstOrFail();
