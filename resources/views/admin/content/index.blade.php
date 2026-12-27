@@ -1,0 +1,8 @@
+@extends('admin.layout')
+@section('title',ucfirst($type))
+@section('content')
+<div class="flex flex-wrap items-center justify-between gap-4"><div><h1 class="text-3xl font-extrabold">{{ ucfirst($type) }}</h1><p class="mt-1 text-stone-500">Manage {{ $type }} displayed on the website.</p></div><a href="{{ route('admin.content.create',$type) }}" class="rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white">Add {{ rtrim(ucfirst($type),'s') }}</a></div>
+<div class="mt-7 overflow-x-auto rounded-2xl border border-stone-200 bg-white"><table class="w-full text-left text-sm"><thead class="bg-stone-50 text-stone-500"><tr><th class="p-4">Title</th><th>Category</th><th>Status</th><th>Updated</th><th class="p-4">Actions</th></tr></thead><tbody>
+@forelse($items as $item)<tr class="border-t"><td class="p-4 font-semibold">{{ $item->title }}</td><td>{{ $item->category ?: '—' }}</td><td><span class="rounded-full px-3 py-1 text-xs {{ $item->status==='published'?'bg-green-50 text-green-700':'bg-amber-50 text-amber-700' }}">{{ ucfirst($item->status) }}</span></td><td>{{ $item->updated_at->format('Y-m-d') }}</td><td class="p-4"><div class="flex items-center gap-3"><a class="font-semibold text-orange-700" href="{{ route('admin.content.edit',[$type,$item]) }}">Edit</a><form method="POST" action="{{ route('admin.content.destroy',[$type,$item]) }}" onsubmit="return confirm('Delete this item?')">@csrf @method('DELETE')<button class="font-semibold text-red-600">Delete</button></form></div></td></tr>@empty<tr><td colspan="5" class="p-8 text-center text-stone-500">No content yet. Add your first item.</td></tr>@endforelse
+</tbody></table></div><div class="mt-5">{{ $items->links() }}</div>
+@endsection
