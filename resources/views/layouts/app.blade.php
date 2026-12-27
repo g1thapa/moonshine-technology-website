@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Moonshine Technology')</title>
-    <meta name="description" content="@yield('description', 'Moonshine Technology builds practical software and digital solutions for businesses and public institutions in Nepal.')">
+    <title>@yield('title', $siteSettings['default_seo_title'] ?? 'Moonshine Technology')</title>
+    <meta name="description" content="@yield('description', $siteSettings['default_seo_description'] ?? 'Moonshine Technology builds practical software and digital solutions for businesses and public institutions in Nepal.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Moonshine Technology">
-    <meta property="og:title" content="@yield('title', 'Moonshine Technology')">
+    <meta property="og:title" content="@yield('title', $siteSettings['default_seo_title'] ?? 'Moonshine Technology')">
     <meta property="og:description" content="@yield('description', 'Practical software and digital solutions.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="@yield('og_image', asset('assets/og-nagarik-wadapatra.jpg'))">
@@ -29,7 +29,7 @@
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <a href="{{ route('home') }}" class="group flex items-center gap-3">
             <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 text-xl font-extrabold text-white shadow-md shadow-orange-500/25">M</div>
-            <div><span class="block text-lg font-extrabold tracking-tight leading-none text-stone-900">MOONSHINE</span><span class="text-[11px] font-bold uppercase tracking-widest text-orange-600">Technology</span></div>
+            <div><span class="block text-lg font-extrabold tracking-tight leading-none text-stone-900">{{ $siteSettings['company_name'] ?? 'MOONSHINE TECHNOLOGY' }}</span></div>
         </a>
         <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex">
             <a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About Us</a><a href="{{ route('products') }}">Our Products</a><a href="{{ route('services') }}">Services</a><a href="{{ route('clients') }}">Clients</a><a href="{{ route('contact') }}">Contact</a>
@@ -41,11 +41,11 @@
 <main>@yield('content')</main>
 <footer class="mt-20 border-t border-orange-100 bg-white py-8 text-xs text-stone-500">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
-        <span class="font-medium">© {{ date('Y') }} Moonshine Technology Pvt. Ltd. All Rights Reserved.</span>
+        <span class="font-medium">© {{ date('Y') }} {{ $siteSettings['company_name'] ?? 'Moonshine Technology' }}. {{ $siteSettings['footer_tagline'] ?? 'All Rights Reserved.' }}</span>
         <div class="flex flex-wrap gap-5 font-semibold text-stone-600"><a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About Us</a><a href="{{ route('products') }}">Our Products</a><a href="{{ route('services') }}">Services</a><a href="{{ route('clients') }}">Clients</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('privacy') }}">Privacy Policy</a></div>
     </div>
 </footer>
-<a href="https://wa.me/9779855029719" target="_blank" rel="noopener noreferrer" aria-label="Chat with Moonshine Technology on WhatsApp" class="fixed bottom-6 right-6 z-50 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-white shadow-xl">WhatsApp</a>
+<a href="https://wa.me/{{ preg_replace('/\\D+/', '', $siteSettings['whatsapp_number'] ?? '9779855029719') }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Moonshine Technology on WhatsApp" class="fixed bottom-6 right-6 z-50 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-white shadow-xl">WhatsApp</a>
 <script src="{{ asset('js/main.js') }}" defer></script>
 @stack('scripts')
 </body></html>
