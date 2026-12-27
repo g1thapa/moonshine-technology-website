@@ -14,6 +14,7 @@
 @endforeach
 <hr class="my-3"><h2 class="text-xl font-bold">Default SEO</h2>
 <label class="block text-sm font-semibold">Default SEO title<input name="default_seo_title" maxlength="200" value="{{ old('default_seo_title',$settings['default_seo_title'] ?? '') }}" class="mt-2 w-full rounded-xl border p-3"></label>
+<label class="block text-sm font-semibold">Default Open Graph / social image URL<input type="url" name="default_og_image" value="{{ old('default_og_image',$settings['default_og_image'] ?? 'https://moonshinetechnology.com.np/assets/og-nagarik-wadapatra.jpg') }}" class="mt-2 w-full rounded-xl border p-3"></label>
 <label class="block text-sm font-semibold">Default SEO description<textarea name="default_seo_description" rows="4" maxlength="320" class="mt-2 w-full rounded-xl border p-3">{{ old('default_seo_description',$settings['default_seo_description'] ?? '') }}</textarea></label>
 </section>
 @if($errors->any())<div class="rounded-xl bg-red-50 p-4 text-sm text-red-700 lg:col-span-2">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
