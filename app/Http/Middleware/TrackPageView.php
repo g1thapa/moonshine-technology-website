@@ -18,7 +18,7 @@ class TrackPageView
         $visitorId = $request->cookie('ms_visitor_id');
         if (!is_string($visitorId) || !Str::isUuid($visitorId)) {
             $visitorId = (string) Str::uuid();
-            $response->headers->setCookie(cookie('ms_visitor_id', $visitorId, 60 * 24 * 365, '/', null, $request->isSecure(), true, false, 'Lax'));
+            $response->headers->setCookie(cookie('ms_visitor_id', $visitorId, 0, '/', null, $request->isSecure(), true, false, 'Lax'));
         }
 
         $referrerHost = null;
