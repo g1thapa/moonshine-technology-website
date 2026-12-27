@@ -26,6 +26,7 @@ class AdminSettingsController extends Controller
         'youtube_url' => ['nullable', 'url', 'max:500'],
         'default_seo_title' => ['nullable', 'string', 'max:200'],
         'default_seo_description' => ['nullable', 'string', 'max:320'],
+        'default_og_image' => ['nullable', 'url', 'max:500'],
     ];
 
     public function index(): View
