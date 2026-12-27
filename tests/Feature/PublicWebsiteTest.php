@@ -32,4 +32,13 @@ class PublicWebsiteTest extends TestCase
             'status' => 'new',
         ]);
     }
+
+    public function test_all_public_pages_and_sitemap_render(): void
+    {
+        foreach (['/about', '/products', '/services', '/clients', '/gallery', '/blog', '/contact', '/privacy-policy'] as $path) {
+            $this->get($path)->assertOk();
+        }
+
+        $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+    }
 }
