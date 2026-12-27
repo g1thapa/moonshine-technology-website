@@ -1,45 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Moonshine Technology')</title>
     <meta name="description" content="@yield('description', 'Moonshine Technology builds practical software and digital solutions for businesses and public institutions in Nepal.')">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Moonshine Technology">
     <meta property="og:title" content="@yield('title', 'Moonshine Technology')">
     <meta property="og:description" content="@yield('description', 'Practical software and digital solutions.')">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="@yield('og_image', asset('assets/og-nagarik-wadapatra.jpg'))">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Moonshine Technology')">
+    <meta name="twitter:description" content="@yield('description', 'Practical software and digital solutions.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('assets/og-nagarik-wadapatra.jpg'))">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>body{font-family:'Plus Jakarta Sans',sans-serif}.brand-orange{color:#ea580c}.btn-orange{background:#ea580c}.btn-orange:hover{background:#c2410c}</style>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     @stack('head')
 </head>
-<body class="bg-white text-stone-800 antialiased">
-<header class="sticky top-0 z-40 border-b border-orange-100 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-        <a href="{{ route('home') }}" class="flex items-center gap-3 font-extrabold text-stone-900">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-xl text-white">M</span>
-            <span>Moonshine <span class="brand-orange">Technology</span></span>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+<header class="sticky top-0 z-50 border-b border-orange-100 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        <a href="{{ route('home') }}" class="group flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 text-xl font-extrabold text-white shadow-md shadow-orange-500/25">M</div>
+            <div><span class="block text-lg font-extrabold tracking-tight leading-none text-stone-900">MOONSHINE</span><span class="text-[11px] font-bold uppercase tracking-widest text-orange-600">Technology</span></div>
         </a>
-        <nav class="hidden gap-6 text-sm font-semibold md:flex">
-            <a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About</a>
-            <a href="{{ route('products') }}">Products</a><a href="{{ route('services') }}">Services</a>
-            <a href="{{ route('clients') }}">Clients</a><a href="{{ route('gallery') }}">Gallery</a>
-            <a href="{{ route('blog') }}">Blog</a><a href="{{ route('contact') }}">Contact</a>
+        <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex">
+            <a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About Us</a><a href="{{ route('products') }}">Our Products</a><a href="{{ route('services') }}">Services</a><a href="{{ route('clients') }}">Clients</a><a href="{{ route('contact') }}">Contact</a>
         </nav>
-        <a href="{{ route('contact') }}" class="rounded-xl btn-orange px-4 py-2 text-sm font-bold text-white">Get in touch</a>
+        <div class="flex items-center gap-3"><a href="{{ route('contact') }}" class="rounded-full btn-orange px-5 py-2.5 text-sm font-semibold text-white">Get Free Demo</a><button id="mobileMenuBtn" class="rounded-xl border border-orange-200 bg-orange-50 p-2 text-orange-600 lg:hidden" aria-label="Menu"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
     </div>
+    <nav id="mobileMenu" class="hidden border-t border-orange-100 bg-white px-6 py-4 lg:hidden"><div class="flex flex-col gap-4 text-sm font-semibold"><a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About Us</a><a href="{{ route('products') }}">Our Products</a><a href="{{ route('services') }}">Services</a><a href="{{ route('clients') }}">Clients</a><a href="{{ route('contact') }}">Contact</a></div></nav>
 </header>
 <main>@yield('content')</main>
-<footer class="mt-20 border-t border-orange-100 bg-[#fdf8f2]">
-    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 text-sm text-stone-600 md:flex-row md:items-center md:justify-between">
-        <p>© {{ date('Y') }} Moonshine Technology. We measure our success by your satisfaction.</p>
-        <div class="flex gap-5"><a href="{{ route('privacy') }}">Privacy Policy</a><a href="mailto:mail@moonshinetechnology.com.np">mail@moonshinetechnology.com.np</a></div>
+<footer class="mt-20 border-t border-orange-100 bg-white py-8 text-xs text-stone-500">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
+        <span class="font-medium">© {{ date('Y') }} Moonshine Technology Pvt. Ltd. All Rights Reserved.</span>
+        <div class="flex flex-wrap gap-5 font-semibold text-stone-600"><a href="{{ route('home') }}">Home</a><a href="{{ route('about') }}">About Us</a><a href="{{ route('products') }}">Our Products</a><a href="{{ route('services') }}">Services</a><a href="{{ route('clients') }}">Clients</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('privacy') }}">Privacy Policy</a></div>
     </div>
 </footer>
+<a href="https://wa.me/9779855029719" target="_blank" rel="noopener noreferrer" aria-label="Chat with Moonshine Technology on WhatsApp" class="fixed bottom-6 right-6 z-50 rounded-full bg-[#25D366] px-5 py-3.5 font-bold text-white shadow-xl">WhatsApp</a>
+<script src="{{ asset('js/main.js') }}" defer></script>
 @stack('scripts')
 </body></html>
