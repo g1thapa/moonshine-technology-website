@@ -93,19 +93,27 @@ class AdminContentController extends Controller
     {
         $request->merge(['slug' => $request->input('slug') ?: Str::slug((string) $request->input('title'))]);
 
-        return $request->validate([
+        $data = $request->validate([
             'title' => ['required', 'string', 'max:200'],
             'slug' => ['required', 'string', 'max:220', Rule::unique('content_items', 'slug')->where('type', $contentType)->ignore($item?->id)],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string', 'max:50000'],
             'category' => ['nullable', 'string', 'max:120'],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'demo_url' => ['nullable', 'url', 'max:500'],
+            'features' => ['nullable', 'string', 'max:5000'],
             'status' => ['required', Rule::in(['draft', 'published'])],
             'published_at' => ['nullable', 'date'],
             'seo_title' => ['nullable', 'string', 'max:200'],
             'seo_description' => ['nullable', 'string', 'max:320'],
             'canonical_url' => ['nullable', 'url', 'max:500'],
             'robots_index' => ['nullable', 'boolean'],
-        ]) + ['robots_index' => $request->boolean('robots_index')];
+        ]);
+
+        $data['features'] = collect(preg_split('/\\r\\n|\\r|\\n/', $data['features'] ?? ''))
+            ->map(fn ($feature) => trim($feature))->filter()->values()->all();
+        $data['robots_index'] = $request->boolean('robots_index');
+
+        return $data;
     }
 }
