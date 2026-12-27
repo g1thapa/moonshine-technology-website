@@ -13,7 +13,7 @@
 <h2 class="mt-2 text-2xl font-extrabold">{{ $product->title }}</h2>
 @if($product->excerpt)<p class="mt-3 leading-7 text-stone-600">{{ $product->excerpt }}</p>@endif
 @if($product->body)<p class="mt-3 whitespace-pre-line text-sm leading-7 text-stone-600">{{ $product->body }}</p>@endif
-<a href="{{ route('contact') }}" class="mt-6 inline-flex font-bold text-orange-700">Book Demo →</a>
+<div class="mt-6 flex gap-5"><a href="{{ route('products.show',$product->slug) }}" class="font-bold text-orange-700">View details →</a><a href="{{ route('contact') }}" class="font-bold text-orange-700">Book Demo →</a></div>
 </article>
 @endforeach
 </div>
