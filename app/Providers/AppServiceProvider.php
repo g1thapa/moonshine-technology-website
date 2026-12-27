@@ -22,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
             });
 
             $view->with('siteSettings', $settings);
+            $view->with('showAnalyticsConsent', !in_array(request()->cookie('analytics_consent'), ['yes', 'no'], true));
         });
     }
 }
