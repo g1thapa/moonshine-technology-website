@@ -80,7 +80,7 @@ Uploaded product, article and gallery images are stored on Laravel's public disk
 
 ## Privacy-conscious analytics
 
-Analytics records the page path, timestamp, a keyed hash of a first-party session visitor ID, external referrer hostname and UTM source/medium/campaign. It does not intentionally store raw IP addresses or full referrer URLs. Unique visitors are estimates of browser sessions, not identified people. The Privacy Policy must be reviewed against the final cookie behavior, hosting provider, email service and applicable requirements before publication.
+Analytics is opt-in: page tracking begins only after a visitor accepts the consent notice. It records the page path, timestamp, a keyed hash of a first-party session visitor ID, external referrer hostname and UTM source/medium/campaign. It does not intentionally store raw IP addresses or full referrer URLs. Unique visitors are estimates of consenting browser sessions, not identified people. Declining analytics does not block website access. The Privacy Policy must be reviewed against the final cookie behavior, hosting provider, email service and applicable requirements before publication.
 
 ## Deployment
 
@@ -92,10 +92,10 @@ Back up the current live website and database before migration. Test on a stagin
 
 - Migrate all original HTML sections, CSS, JavaScript and images to the Blade layout (the current views preserve the core content and theme but are not yet a pixel-perfect migration).
 - Product feature lists and demo URLs in CMS forms.
-- CMS management of website settings, social links, homepage sections, and admin users/roles/permissions.
-- Full multi-image gallery/category management and media library.
+- Homepage section editor, dedicated category manager and standalone media library.
+- Richer role/permission configuration and full browser-level security review.
 - Rich text editor and public blog article content formatting.
-- Automated feature tests and a GitHub Actions PHP 8.2 test workflow (workflow has been committed; its first run has not yet been confirmed), PHP syntax checks and a full browser test pass.
+- Automated feature tests and a GitHub Actions PHP 8.2 workflow. PHP syntax checks have passed; feature tests are being debugged before production readiness, followed by a full browser test pass.
 - Production SMTP verification, PHP 8.3+ hosting upgrade and Laravel 13 upgrade before launch.
 
 This code is under active development. Do not use it in production until the remaining tasks and tests are complete.
