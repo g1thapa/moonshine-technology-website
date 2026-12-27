@@ -11,7 +11,8 @@ class PublicWebsiteTest extends TestCase
 
     public function test_homepage_loads(): void
     {
-        $this->get('/')->assertOk()->assertSee('Engineering Smart Software');
+        $this->get('/')->assertOk()->assertSee('Engineering Smart Software')->assertSee('Allow analytics');
+        $this->assertDatabaseCount('page_views', 0);
     }
 
     public function test_contact_form_saves_an_inquiry(): void
