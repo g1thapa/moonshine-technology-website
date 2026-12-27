@@ -4,7 +4,7 @@ Laravel + MySQL website and content management system for https://moonshinetechn
 
 ## Technology decision
 
-The cPanel account currently reports PHP 8.2, so the repository targets Laravel 12 (`php ^8.2`). Laravel 13 requires PHP 8.3 or newer. Laravel 12's security-fix period ends on 24 February 2027, so the recommended production plan is to ask the hosting provider to enable PHP 8.3+ and upgrade the project to Laravel 13 before production launch. References: [Laravel deployment requirements](https://laravel.com/php/docs/12.x/deployment) and [Laravel release support policy](https://laravel.com/php/docs/releases).
+The cPanel account currently reports PHP 8.2, so the repository targets Laravel 12 (`php ^8.2`). Laravel 13 requires PHP 8.3 or newer. Laravel 12 receives security fixes until 24 February 2027. Laravel 13 requires PHP 8.3+ and receives security fixes until 17 March 2028. The recommended production plan is to ask the hosting provider to enable PHP 8.3+ and upgrade the project to Laravel 13 before production launch. References: [Laravel deployment requirements](https://laravel.com/php/docs/12.x/deployment) and [Laravel release support policy](https://laravel.com/php/docs/releases).
 
 ## Current modules
 
@@ -93,9 +93,9 @@ Back up the current live website and database before migration. Test on a stagin
 - Migrate all original HTML sections, CSS, JavaScript and images to the Blade layout (the current views preserve the core content and theme but are not yet a pixel-perfect migration).
 - Product feature lists and demo URLs in CMS forms.
 - Homepage section editor, dedicated category manager and standalone media library.
-- Richer role/permission configuration and full browser-level security review.
 - Rich text editor and public blog article content formatting.
-- Automated feature tests and a GitHub Actions PHP 8.2 workflow. PHP syntax checks have passed; feature tests are being debugged before production readiness, followed by a full browser test pass.
-- Production SMTP verification, PHP 8.3+ hosting upgrade and Laravel 13 upgrade before launch.
+- Full browser/responsive test and visual comparison against the existing live website.
+- Production MySQL and SMTP verification on the actual cPanel host.
+- PHP 8.3+ hosting upgrade and Laravel 13 upgrade before production launch.
 
-This code is under active development. Do not use it in production until the remaining tasks and tests are complete.
+CI currently passes on PHP 8.2: Composer validation, PHP syntax checks, Blade compilation/lint and 5 feature tests (16 assertions). This is a development scaffold, not yet production-ready; complete the remaining tasks and staging checks before switching the live domain.
