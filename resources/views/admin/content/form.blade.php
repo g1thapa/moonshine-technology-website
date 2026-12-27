@@ -12,6 +12,8 @@
 <div class="space-y-5 rounded-2xl border border-stone-200 bg-white p-6">
 <label class="block text-sm font-semibold">Category<input name="category" maxlength="120" value="{{ old('category',$item->category) }}" class="mt-2 w-full rounded-xl border border-stone-300 p-3"></label>
 <label class="block text-sm font-semibold">Featured image<input name="featured_image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="mt-2 block w-full text-sm"><span class="mt-1 block text-xs font-normal text-stone-500">JPG, PNG or WebP · maximum 4 MB</span></label>
+<label class="block text-sm font-semibold">Demo URL (optional)<input type="url" name="demo_url" value="{{ old('demo_url',$item->demo_url) }}" placeholder="https://..." class="mt-2 w-full rounded-xl border border-stone-300 p-3"></label>
+<label class="block text-sm font-semibold">Features (one per line)<textarea name="features" rows="5" class="mt-2 w-full rounded-xl border border-stone-300 p-3">{{ old('features',is_array($item->features)?implode("\n",$item->features):'') }}</textarea></label>
 <label class="block text-sm font-semibold">Status<select name="status" class="mt-2 w-full rounded-xl border border-stone-300 p-3"><option value="draft" @selected(old('status',$item->status ?: 'draft')==='draft')>Draft</option><option value="published" @selected(old('status',$item->status)==='published')>Published</option></select></label>
 <label class="block text-sm font-semibold">Publish date<input type="datetime-local" name="published_at" value="{{ old('published_at',$item->published_at?->format('Y-m-d\TH:i')) }}" class="mt-2 w-full rounded-xl border border-stone-300 p-3"></label>
 <hr>
