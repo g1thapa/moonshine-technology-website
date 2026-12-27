@@ -16,17 +16,24 @@ class AdminDashboardController extends Controller
     public function index(Request $request): View
     {
         $admin = AdminUser::find($request->session()->get('admin_user_id'));
+        $permissions = $admin?->permissions ?? [];
+        $isSuperAdmin = $admin?->role === 'super_admin';
+        $canInquiries = $isSuperAdmin || in_array('*', $permissions, true) || in_array('inquiries.manage', $permissions, true);
+        $canAnalytics = $isSuperAdmin || in_array('*', $permissions, true) || in_array('analytics.view', $permissions, true);
+        $canContent = $isSuperAdmin || in_array('*', $permissions, true) || in_array('content.manage', $permissions, true);
+        $canGallery = $isSuperAdmin || in_array('*', $permissions, true) || in_array('gallery.manage', $permissions, true);
 
         return view('admin.dashboard', [
             'admin' => $admin,
-            'inquiries' => ContactInquiry::latest()->limit(8)->get(),
+            'canInquiries' => $canInquiries,
+            'inquiries' => $canInquiries ? ContactInquiry::latest()->limit(8)->get() : collect(),
             'stats' => [
-                'inquiries' => ContactInquiry::count(),
-                'unread' => ContactInquiry::where('status', 'new')->count(),
-                'content' => ContentItem::count(),
-                'published' => ContentItem::where('status', 'published')->count(),
-                'gallery' => GalleryItem::count(),
-                'views' => PageView::where('viewed_at', '>=', now()->subDays(30))->count(),
+                'inquiries' => $canInquiries ? ContactInquiry::count() : null,
+                'unread' => $canInquiries ? ContactInquiry::where('status', 'new')->count() : null,
+                'content' => $canContent ? ContentItem::count() : null,
+                'published' => $canContent ? ContentItem::where('status', 'published')->count() : null,
+                'gallery' => $canGallery ? GalleryItem::count() : null,
+                'views' => $canAnalytics ? PageView::where('viewed_at', '>=', now()->subDays(30))->count() : null,
             ],
         ]);
     }
